@@ -64,6 +64,11 @@
 #agent-app[data-key="ready"] [data-ns-slot="settings"] { display: none; } #assistant.settings #agent-app [data-ns-slot="settings"] { display: block; }
 #agent-app[data-key="missing"] .assistant-panels, #agent-app[data-key="missing"]:not([data-settings]) [data-ns-slot="settings"] { display: none; } #agent-app[data-key="missing"] [data-ns-slot="settings"] { margin-top: 20px; }
 #agent-app:not([data-key]) { visibility: hidden; height: 0; overflow: hidden; }
+/* While Miu thinks, a little fish swims instead of a spinning circle. */
+#agent-app .ns-turn-status-spinner { flex: 0 0 26px; width: 26px; height: 17px; border: 0; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' shape-rendering='crispEdges'%3E%3Cpath fill='%232038d8' d='M0 0h1v1H0zM0 4h1v1H0zM1 1h1v3H1zM3 0h4v1H3zM2 1h6v3H2zM3 4h4v1H3z'/%3E%3Cpath fill='%23fff' d='M6 2h1v1H6z'/%3E%3C/svg%3E") center / contain no-repeat; animation: swim 1.4s ease-in-out infinite; image-rendering: pixelated; }
+#agent-app .ns-turn-status-spinner { position: relative; margin-right: 6px; } #agent-app .ns-turn-status-spinner::after { content: ""; position: absolute; left: 100%; top: -4px; width: 5px; height: 5px; border: 1.5px solid #2038d8; animation: bubble 1.4s ease-out infinite; }
+@keyframes swim { 0%, 100% { translate: 0 1px; scale: 1 1; } 25% { scale: .9 1.06; } 50% { translate: 6px -2px; scale: 1 1; } 75% { scale: .92 1.04; } }
+@keyframes bubble { 0% { opacity: 0; translate: 0 8px; } 30% { opacity: 1; } 100% { opacity: 0; translate: 4px -10px; } }
 @media (max-height: 560px) { #assistant { height: calc(100dvh - 16px); bottom: 8px; } .chat-head { height: 54px; } .chat-body { padding: 14px 20px; } .hello .face { width: 48px; } }
 @media (max-width: 820px), (max-height: 560px) { #miu { font-size: 15px; gap: 10px; padding: 8px 12px; bottom: max(20px, env(safe-area-inset-bottom)); } #miu .face { width: 36px; } #miu b i { display: none; } #chat #miu-says { bottom: 84px; } }
 #miu i { font-style: normal; }
