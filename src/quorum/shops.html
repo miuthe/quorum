@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="order.css">
+<title>For shops: Quorum</title>
+<link rel="stylesheet" href="chat.css">
+<script type="module" src="chat.js"></script>
+</head>
+<body class="shops">
+<header class="top"><div class="wrap"><a class="logo" href="./" aria-label="Quorum, home"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 2h2v2h2v2h2V4h2V2h8v2h2v2h2v2h-2v2h-2v2H8v-2H6V8H4v2H2v2H0z"/><path class="eye" d="M14 5h2v2h-2z"/></svg>quorum</a><a class="go" href="order.html">Try the demo</a></div></header>
+<main class="wrap">
+  <h1>Let your shop join in.</h1>
+  <p class="lead">You choose what you buy, how many and your top price. When someone starts a group order, your website answers for you.</p>
+  <dl>
+    <dt>You keep control</dt><dd>Your top price stays secret. When you say no, we don’t say why.</dd>
+    <dt>No middleman</dt><dd>No account and no fees. Other sites’ assistants ask yours directly.</dd>
+    <dt>No surprises</dt><dd>A yes lasts 30 minutes. If the group is too small, you pay nothing.</dd>
+  </dl>
+  <h2>Quorum Kit</h2>
+  <p>Three small files and two server secrets. Apache-2.0, no dependencies. This is the code to add:</p>
+  <pre><code>import { pledgeAction } from "../shop-actions.js";
+
+export function registerActions(actions) {
+  actions.register(pledgeAction({
+    availability: "bridge",
+    callerOrigins: ["*"],
+  }));
+}</code></pre>
+  <p><a class="go" href="kit/README.txt">Read the guide</a></p>
+</main>
+<footer class="wrap"><p>This is a demo. The shops, the supplier and the prices are made up.</p></footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "quorum",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node tools/build.mjs local",
+    "start": "node tools/build.mjs local && node tools/dev.mjs",
+    "deploy": "node tools/deploy.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "engines": { "node": ">=22" }
+}

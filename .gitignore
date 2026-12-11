@@ -1,0 +1,8 @@
+dist/
+dist-live/
+secrets.local.json
+secrets.live.json
+node_modules/
+.wrangler/
+.dev.vars*
+.env*

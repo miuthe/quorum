@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suds Club</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="styles.css">
+<script type="module" src="assistant.js"></script>
+</head>
+<body>
+<div class="bubbles"><button type="button" tabindex="-1" aria-hidden="true"></button><button type="button" tabindex="-1" aria-hidden="true"></button><button type="button" tabindex="-1" aria-hidden="true"></button><button type="button" tabindex="-1" aria-hidden="true"></button><button type="button" tabindex="-1" aria-hidden="true"></button><button type="button" tabindex="-1" aria-hidden="true"></button><button type="button" tabindex="-1" aria-hidden="true"></button><button type="button" tabindex="-1" aria-hidden="true"></button><button type="button" tabindex="-1" aria-hidden="true"></button></div>
+<header><span>Four soaps. That’s the list.</span><span>$9 a bar</span></header>
+<main>
+<h1>Suds<br>Club</h1>
+<p class="lead">Small batches, big bubbles.<br><span id="popped">Go on, pop one.</span></p>
+<ul class="soaps"><li><div class="bar" style="--c:#ffe169;--r:16px"><span>suds</span></div><b>Monday Lemon</b><small>sharp, awake</small></li><li><div class="bar" style="--c:#8d6bc4;--r:50%"><span>suds</span></div><b>Fig &amp; Fog</b><small>dark, quiet</small></li><li><div class="bar" style="--c:#fffaf0;--r:34px"><span>suds</span></div><b>Plain Jane</b><small>no smell at all</small></li><li><div class="bar" style="--c:#7fd6c8;--r:60px 16px"><span>suds</span></div><b>Wet Dog</b><small>for dogs</small></li></ul>
+<section class="club"><h2>Got a group order?</h2><div><p>We’re always short of packaging. Tell us the item and the order code, and we’ll say yes or no on the spot.</p><details id="assistant"><summary>Ask us to join</summary><p id="assistant-status" role="status">Loading the chat.</p><div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></details></div></section>
+</main>
+<footer><p>A made-up shop for <a href="__QUORUM__/">Quorum</a>.</p><p><a href="agent-manifest.json">Agent manifest</a></p></footer>
+<script>
+const said = ["Pop.", "Pop pop.", "You’re good at this.", "Please stop.", "That one was expensive.", "Fine."];
+let popped = 0;
+document.querySelector(".bubbles").onclick = ({ target }) => {
+  if (!target.matches("button:not(.pop)")) return;
+  target.classList.add("pop");
+  document.querySelector("#popped").textContent = said[Math.min(popped++, said.length - 1)];
+  setTimeout(() => target.classList.remove("pop"), 4000);
+};
+</script>
+</body>
+</html>

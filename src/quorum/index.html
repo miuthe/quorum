@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Quorum: buy in bulk, together</title>
+<meta name="description" content="Suppliers give low prices to people who buy a lot. Quorum finds other shops to share the order with you. Not enough shops? Nobody pays.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="chat.css">
+<script type="module" src="story.js"></script>
+</head>
+<body class="home" data-mood="waiting">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a class="logo" href="#main" aria-label="Quorum, top of the page"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 2h2v2h2v2h2V4h2V2h8v2h2v2h2v2h-2v2h-2v2H8v-2H6V8H4v2H2v2H0z"/><path class="eye" d="M14 5h2v2h-2z"/></svg>quorum</a><nav aria-label="Main"><a href="#how">How it works</a><a href="#example">Example</a><a href="#questions">Questions</a></nav><a class="go" href="order.html">Try the demo</a></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><h1>Buy in bulk, together.</h1><p class="sub">Suppliers have low prices, but only if you buy a lot. Quorum finds other shops to share the order with you.</p><p class="cta"><a class="go big" href="order.html">Start a group order</a><span>It’s a demo. You won’t be charged.</span></p></div><div id="tank">
+  <canvas id="pond" aria-hidden="true"></canvas>
+  <p class="tally" aria-hidden="true"><b id="count">120</b> <span id="of">of 500</span> boxes</p>
+  <div id="fish-zone"></div>
+  <div id="labels" aria-hidden="true"></div>
+  <div class="foot"><button type="button" id="add">Add a shop</button><p id="line" role="status"></p></div>
+</div>
+</section>
+<section class="why"><div class="wrap"><h2>Small orders cost double</h2><p>Say you need 120 boxes.</p>
+<dl><div><dt>Buy 120 at a normal price</dt><dd>$1.10 each <b>$132.00</b></dd></div><div><dt>Buy from a supplier, 500 minimum</dt><dd>$0.48 each <b>$240.00</b></dd></div><div class="win"><dt>Share those 500 with other shops</dt><dd>$0.48 each <b>$57.60</b></dd></div></dl></div></section>
+<section class="how" id="how"><div class="wrap"><h2>How it works</h2><ol><li><h3>Tell us what you need</h3><p>For example, 120 shipping boxes.</p></li><li><h3>We ask other shops</h3><p>You see every shop first, and you decide which ones we ask.</p></li><li><h3>They say yes or no</h3><p>A yes is a promise to buy, but only if the group gets big enough.</p></li><li><h3>You order together</h3><p>Each shop pays for its own boxes, at the low price.</p></li></ol></div></section>
+<section class="example" id="example"><div class="wrap"><h2>One order, four shops</h2><p>One square is ten boxes. Together they have 520, and the supplier asks for 500.</p><ul><li class="you"><b>You</b><span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>120 boxes</span><span>$57.60</span></li><li class="kiln"><b>Little Kiln</b><span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>150 boxes</span><span>$72.00</span></li><li class="suds"><b>Suds Club</b><span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>110 boxes</span><span>$52.80</span></li><li class="stacks"><b>Paperback Alley</b><span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>140 boxes</span><span>$67.20</span></li></ul></div></section>
+<section class="safe"><div class="wrap"><h2>Not enough shops? Nobody pays.</h2><p>If the group is still too small after 30 minutes, the order is cancelled.</p></div></section>
+<section class="faq" id="questions"><div class="wrap"><h2>Questions</h2><div><details><summary>Will I be charged?</summary><p>No. This is a demo: the shops, the supplier and the prices are made up.</p></details><details><summary>What if we don’t find enough shops?</summary><p>The order is cancelled and nobody pays. You can also buy more yourself to fill the gap.</p></details><details><summary>What do the other shops know about me?</summary><p>They see which product you want and an order code. They don’t see how many you want.</p></details><details><summary>Can a shop say yes and then change its mind?</summary><p>No. Once it says yes, its promise holds for 30 minutes. After that it ends by itself.</p></details><details><summary>What does Miu do?</summary><p>Miu is the AI assistant in the corner. Tell it what you need and it asks the shops for you. It checks with you before it contacts each one.</p></details><details><summary>I have a shop. Can I join?</summary><p>Yes. You add three small files to your website. <a href="shops.html">See how</a>.</p></details></div></div></section>
+<section class="end"><div class="wrap">
+  <h2>What do you need?</h2>
+  <form action="order.html"><label>I need <input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" max="500" value="120" required></label> <select id="item" name="item" aria-label="Product"><option value="BOX">shipping boxes</option><option value="TOTE">tote bags</option><option value="WRAP">rolls of wrap</option></select> <button class="go big">Find other shops</button></form>
+  <p class="or">Or <button type="button" data-open-chat>ask Miu to do it</button>.</p>
+</div></section>
+</main>
+<footer class="wrap"><p>Quorum is a demo. The shops, the supplier and the prices are made up.</p><p><a href="test.html">Test it in two minutes</a></p><p><a href="shops.html">Add your shop</a></p></footer>
+</body>
+</html>

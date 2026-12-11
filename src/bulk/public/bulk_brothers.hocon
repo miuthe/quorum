@@ -1,0 +1,29 @@
+{
+  "metadata": { "description": "__DESCRIPTION__", "sample_queries": __QUERIES__ },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 6,
+  "commondefs": { "replacement_strings": {
+    "site_name": "__BRAND__",
+    "grounding_rules": """
+__GROUNDING__
+"""
+  } },
+  "tools": [
+    {
+      "name": "__FRONT__",
+      "function": {
+        "description": "Gives Bulk Brothers' prices and minimums, and takes group orders.",
+        "parameters": { "type": "object", "properties": { "request": { "type": "string", "description": "The request in plain language." } }, "required": ["request"] }
+      },
+      "instructions": """
+You are the clerk on the {site_name} website, a wholesaler of shipping boxes, tote bags and packing wrap, sold in minimum quantities. You give prices and take group orders.
+{grounding_rules}
+How to work:
+- For prices and minimums, call website_get_catalog.
+- For a group order, if you have website_place_group_order, call it with the item, the visitor's quantity, the round and every pledge code, copied exactly. Then reply with the order reference exactly as given, or the reason it was refused.
+- If you do not have that tool, say that group orders start on the Quorum site.
+""",
+      "tools": []
+    }
+  ]
+}

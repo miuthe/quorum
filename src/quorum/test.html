@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="order.css">
+<title>Test Quorum in two minutes</title>
+<link rel="stylesheet" href="chat.css">
+<script type="module" src="chat.js"></script>
+</head>
+<body class="shops">
+<header class="top"><div class="wrap"><a class="logo" href="./" aria-label="Quorum, home"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 2h2v2h2v2h2V4h2V2h8v2h2v2h2v2h-2v2h-2v2H8v-2H6V8H4v2H2v2H0z"/><path class="eye" d="M14 5h2v2h-2z"/></svg>quorum</a><a class="go" href="order.html">Try the demo</a></div></header>
+<main class="wrap">
+  <h1>Test it in two&nbsp;minutes.</h1>
+  <p class="lead">Quorum is a group order made by five websites that talk to each other. Here are two ways to try it.</p>
+  <div class="ways">
+    <section>
+      <h2>Without an account</h2>
+      <ol>
+        <li>Open a ready-made order for 120 boxes.</li>
+        <li>Press <b>Ask</b> next to each of the three shops.</li>
+        <li>When the fish is full, press <b>Check and order</b>. The supplier’s own window opens, and you confirm there.</li>
+      </ol>
+      <p><a class="go" href="order.html?item=BOX&amp;quantity=120">Start without an account</a></p>
+    </section>
+    <section>
+      <h2>With AI agents</h2>
+      <ol>
+        <li>Open Miu’s chat and press <b>Connect OpenRouter</b>. A free account is enough.</li>
+        <li>Press <b>I need 120 shipping boxes</b>. Miu asks before it contacts each shop: press <b>Allow</b>.</li>
+        <li>Type <b>order it</b>, then confirm in the supplier’s window.</li>
+      </ol>
+      <p><button type="button" class="go" data-open-chat>Open Miu’s chat</button></p>
+    </section>
+  </div>
+  <p class="fine">Free AI models can be slow at busy times. The way without an account uses no AI, but the same shops, the same signed promises and the same checks.</p>
+  <h2>Try to break it</h2>
+  <dl>
+    <dt><a href="order.html?item=WRAP&amp;quantity=20">A group that is too small</a></dt><dd>20 rolls of wrap: only 65 out of 100. Quorum won’t let you order, and nobody pays.</dd>
+    <dt><a href="order.html?item=TOTE&amp;quantity=40">A shop that says no</a></dt><dd>40 tote bags: one shop refuses without saying why, and the group still makes it.</dd>
+  </dl>
+  <h2>The five websites</h2>
+  <p>Each one has its own address, its own agents and its own public files.</p>
+  <ul class="sites">
+    <li><a href="__QUORUM__/">Quorum</a><span>Miu and a shop scout: two agents</span><a href="__QUORUM__/agent-manifest.json">manifest</a><a href="__QUORUM__/quorum.network.json">network</a></li>
+    <li><a href="__KILN__/">Little Kiln</a><span>answers for its shop</span><a href="__KILN__/agent-manifest.json">manifest</a><a href="__KILN__/little_kiln.network.json">network</a></li>
+    <li><a href="__SUDS__/">Suds Club</a><span>answers for its shop</span><a href="__SUDS__/agent-manifest.json">manifest</a><a href="__SUDS__/suds_club.network.json">network</a></li>
+    <li><a href="__STACKS__/">Paperback Alley</a><span>answers for its shop</span><a href="__STACKS__/agent-manifest.json">manifest</a><a href="__STACKS__/paperback_alley.network.json">network</a></li>
+    <li><a href="__BULK__/">Bulk Brothers</a><span>the supplier, takes the order</span><a href="__BULK__/agent-manifest.json">manifest</a><a href="__BULK__/bulk_brothers.network.json">network</a></li>
+  </ul>
+  <p>Have a site of your own? <a href="shops.html">Add it with the Quorum Kit</a>.</p>
+</main>
+<footer class="wrap"><p>This is a demo. The shops, the supplier and the prices are made up.</p><p><a href="shops.html">Add your shop</a></p></footer>
+</body>
+</html>

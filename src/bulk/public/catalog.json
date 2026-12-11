@@ -1,0 +1,9 @@
+{
+  "supplier": "Bulk Brothers",
+  "note": "Fictional supplier. Demo prices.",
+  "items": [
+    { "id": "BOX", "name": "shipping boxes", "detail": "Plain cardboard, 30 x 20 x 15 cm", "minimum": 500, "priceCents": 48, "looseCents": 110 },
+    { "id": "TOTE", "name": "tote bags", "detail": "Unprinted cotton, long handles", "minimum": 200, "priceCents": 210, "looseCents": 380 },
+    { "id": "WRAP", "name": "rolls of wrap", "detail": "Honeycomb paper, 50 m", "minimum": 100, "priceCents": 420, "looseCents": 690 }
+  ]
+}

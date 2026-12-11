@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk Brothers</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="styles.css">
+<script type="module" src="assistant.js"></script>
+</head>
+<body>
+<header><span>Wholesale since this morning</span><span>No small orders</span></header>
+<main>
+<h1>Bulk Brothers</h1>
+<div class="yard">
+  <div><p class="sub">We don’t do small.</p><div id="items"></div><p class="note">Too small? <a href="__QUORUM__/">Come back with friends.</a></p></div>
+  <figure><div id="pile" aria-hidden="true"></div><figcaption id="caption"></figcaption></figure>
+</div>
+<details id="assistant"><summary>Ask about prices</summary><p id="assistant-status" role="status">Loading the chat.</p><div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></details>
+</main>
+<footer><p>A made-up supplier with made-up prices, for <a href="__QUORUM__/">Quorum</a>.</p><p><a href="agent-manifest.json">Agent manifest</a></p></footer>
+<script type="module">
+const { items } = await (await fetch("catalog.json")).json();
+const pile = document.querySelector("#pile");
+const rows = items.map((item) => {
+  const row = document.createElement("button");
+  row.type = "button";
+  for (const text of [item.name, `from ${item.minimum}`, `$${(item.priceCents / 100).toFixed(2)}`]) {
+    const cell = document.createElement("span");
+    cell.textContent = text;
+    row.append(cell);
+  }
+  row.onclick = () => {
+    for (const other of rows) other.setAttribute("aria-pressed", other === row);
+    pile.replaceChildren(...Array.from({ length: item.minimum }, () => document.createElement("i")));
+    document.querySelector("#caption").textContent = `This is ${item.minimum} ${item.name}. It’s the least we sell.`;
+  };
+  return row;
+});
+document.querySelector("#items").append(...rows);
+rows[0].click();
+</script>
+</body>
+</html>

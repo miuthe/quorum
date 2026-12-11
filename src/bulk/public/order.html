@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk Brothers: confirm order</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script type="module">
+import { confirmOrder } from "./order.js";
+const query = new URLSearchParams(location.search);
+const order = { item: query.get("item"), quantity: Number(query.get("quantity")), round: query.get("round"), codes: query.getAll("code") };
+const result = await confirmOrder(order, "__QUORUM__");
+window.opener?.postMessage({ type: "quorum-order", result }, "__QUORUM__");
+setTimeout(() => window.close(), result.ok ? 4500 : 6000);
+</script>
+</body>
+</html>

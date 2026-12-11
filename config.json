@@ -1,0 +1,16 @@
+{
+  "local": {
+    "quorum": "http://127.0.0.1:8101",
+    "kiln": "http://127.0.0.1:8102",
+    "suds": "http://127.0.0.1:8103",
+    "stacks": "http://127.0.0.1:8104",
+    "bulk": "http://127.0.0.1:8105"
+  },
+  "live": {
+    "quorum": "https://quorum-miuthe.pages.dev",
+    "kiln": "https://little-kiln-demo.pages.dev",
+    "suds": "https://suds-club-demo.pages.dev",
+    "stacks": "https://paperback-alley-demo.pages.dev",
+    "bulk": "https://bulk-brothers-demo.pages.dev"
+  }
+}

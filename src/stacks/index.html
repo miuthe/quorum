@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paperback Alley</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="styles.css">
+<script type="module" src="assistant.js"></script>
+</head>
+<body>
+<header><span>Second-hand books by post</span><span>Posted the same day</span></header>
+<main>
+<h1>Paperback Alley</h1>
+<div class="shelf" aria-label="Shelf. Pick a book."><button type="button" aria-pressed="false" style="--w:4;--h:92%;--c:var(--b0)">The Long Wet Sunday</button><button type="button" aria-pressed="false" style="--w:2.6;--h:74%;--c:var(--b1)">Moth</button><button type="button" aria-pressed="false" style="--w:3.4;--h:86%;--c:var(--b2)">How to Whistle</button><button type="button" aria-pressed="true" style="--w:3;--h:80%;--c:var(--b3)">A Duke, Alas</button><button type="button" aria-pressed="false" style="--w:4.4;--h:66%;--c:var(--b0)">Soup</button><button type="button" aria-pressed="false" style="--w:2.8;--h:95%;--c:var(--b1)">Nine Ghosts</button><button type="button" aria-pressed="false" style="--w:3.6;--h:84%;--c:var(--b2)">Lesser Islands</button><button type="button" aria-pressed="false" style="--w:3;--h:90%;--c:var(--b3)">Fog, a Romance</button><button type="button" aria-pressed="false" style="--w:2.4;--h:70%;--c:var(--b0)">Teeth</button><button type="button" aria-pressed="false" style="--w:3.4;--h:88%;--c:var(--b1)">Owls Explained</button><button type="button" aria-pressed="false" style="--w:2.8;--h:78%;--c:var(--b2)">Maybe, Vol. 2</button><button type="button" aria-pressed="false" style="--w:3.8;--h:94%;--c:var(--b3)">Aunt Vera Returns</button></div>
+<div class="card" aria-live="polite"><p id="title">A Duke, Alas</p><p id="blurb">He is rich. She is tired.</p><p id="state">Coffee ring. $2</p></div>
+<section class="club"><h2>We go through a lot of wrapping.</h2><div><p>If your group order is for something books travel in, count us as interested.</p><details id="assistant"><summary>Ask us to join</summary><p id="assistant-status" role="status">Loading the chat.</p><div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></details></div></section>
+</main>
+<footer><p>A made-up shop for <a href="__QUORUM__/">Quorum</a>.</p><p><a href="agent-manifest.json">Agent manifest</a></p></footer>
+<script>
+const books = [["Nothing happens, beautifully.", "Spine cracked at page 40", "$4"], ["A thriller about a jumper.", "One small hole", "$3"], ["Forty exercises, no results.", "Good", "$5"], ["He is rich. She is tired.", "Coffee ring", "$2"], ["Recipes. Mostly soup.", "Smells of soup", "$6"], ["There are ten.", "Very good", "$5"], ["Maps of places you would not visit.", "Sun-faded", "$7"], ["They never quite meet.", "Damp", "$3"], ["Best not to ask.", "As new, oddly", "$4"], ["Who, mainly.", "Good", "$5"], ["Volume 1 was never found.", "Missing page 12", "$2"], ["Nobody invited her.", "Signed by Vera", "$9"]];
+const spines = [...document.querySelectorAll(".shelf button")];
+spines.forEach((spine, index) => {
+  spine.onclick = () => {
+    for (const other of spines) other.setAttribute("aria-pressed", other === spine);
+    const [blurb, state, price] = books[index];
+    document.querySelector("#title").textContent = spine.textContent;
+    document.querySelector("#blurb").textContent = blurb;
+    document.querySelector("#state").textContent = `${state}. ${price}`;
+  };
+});
+</script>
+</body>
+</html>

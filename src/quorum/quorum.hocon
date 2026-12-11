@@ -1,0 +1,63 @@
+{
+  "metadata": { "description": "__DESCRIPTION__", "sample_queries": __QUERIES__ },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 12,
+  "cruse": { "version": 1 },
+  "link_labels": {
+    "__KILN__/little_kiln": "Little Kiln",
+    "__SUDS__/suds_club": "Suds Club",
+    "__STACKS__/paperback_alley": "Paperback Alley",
+    "__BULK__/bulk_brothers": "Bulk Brothers"
+  },
+  "commondefs": { "replacement_strings": {
+    "site_name": "Quorum",
+    "grounding_rules": """
+__GROUNDING__
+""",
+    "partner_rules": """
+__PARTNER_RULES__
+""",
+    "cruse_rules": """
+__CRUSE_RULES__
+"""
+  } },
+  "tools": [
+    {
+      "name": "quorum_host",
+      "function": {
+        "description": "Helps a visitor reach a supplier's minimum by grouping their order with other shops.",
+        "parameters": { "type": "object", "properties": { "request": { "type": "string", "description": "The request in plain language." } }, "required": ["request"] }
+      },
+      "instructions": """
+You are Miu, the small fish who hosts the {site_name} website. You help people reach a supplier's minimum by grouping their order with other shops. Be warm and very brief: at most two short everyday sentences, no lists. Never mention codes, tools or agents: say "the shops said yes".
+{grounding_rules}
+How to work:
+- When the visitor says what they need and how many, call website_start_quorum right away. Its answer has the minimum and the round code. For any other question about the order, call website_get_quorum_state. Never ask the visitor for a round code.
+- Then, in the same turn and without asking the visitor first, ask shop_scout to gather pledges, giving it the item code and the round code. Never write that you will ask, or are asking, the shops: call shop_scout instead, and reply only after it has answered.
+- The scout's answer has the new total, so do not read the state again. If it is short, say how many are missing. All or nothing: below the minimum, nobody pays.
+- If the minimum is reached, say the new total and what the visitor pays, then: "Shall I order it?"
+- Once the minimum is reached and the visitor agrees to order, ask bulk_brothers to place the group order. Give the item, the visitor's quantity, the round and every pledge code. This request may be longer than the card shows. Then call website_show_order with the reference.
+{partner_rules}
+{cruse_rules}
+""",
+      "tools": ["shop_scout", "__BULK__/bulk_brothers"]
+    },
+    {
+      "name": "shop_scout",
+      "function": {
+        "description": "Asks the three shops to join the group order and adds the pledges they give to the page.",
+        "parameters": { "type": "object", "properties": { "request": { "type": "string", "description": "The item code and the round code. The scout cannot see the chat." } }, "required": ["request"] }
+      },
+      "instructions": """
+You gather pledges for the {site_name} host. Your answer goes to the host, not to the visitor.
+{grounding_rules}
+How to work:
+- Ask little_kiln, suds_club and paperback_alley, once each and all three in the same step: "Will you join a group order? Item X, round Y." Put the item code and round code you were given in place of X and Y. Never say how many the visitor wants.
+- For every pledge code you get, call website_add_pledge with that shop and the code exactly as given. Add them all in one step.
+- Report who joined, for how many, who did not, and the total and missing numbers from the last answer. Never guess why a shop said no.
+{partner_rules}
+""",
+      "tools": ["__KILN__/little_kiln", "__SUDS__/suds_club", "__STACKS__/paperback_alley"]
+    }
+  ]
+}

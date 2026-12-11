@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="order.css">
+<link rel="stylesheet" href="chat.css">
+<title>Your order: Quorum</title>
+<script type="module" src="app.js"></script>
+</head>
+<body class="ordering" data-mood="waiting">
+<header class="top"><div class="wrap"><a class="logo" href="./" aria-label="Quorum, home"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 2h2v2h2v2h2V4h2V2h8v2h2v2h2v2h-2v2h-2v2H8v-2H6V8H4v2H2v2H0z"/><path class="eye" d="M14 5h2v2h-2z"/></svg>quorum</a><ol id="steps" aria-label="Steps"><li><button type="button" data-step="what">Your order</button></li><li><button type="button" data-step="who">Other shops</button></li><li><button type="button" data-step="end">Done</button></li></ol></div></header>
+<main class="wrap">
+<div class="side">
+  <a id="back" href="./"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M38 12H4M13 3 4 12l9 9"/></svg>Back</a>
+  <div id="panel">
+    <section class="step" data-step="what" hidden>
+      <h1 tabindex="-1">What do you need?</h1>
+      <form id="what">
+        <fieldset id="choices"><legend class="sr">Item</legend></fieldset>
+        <div class="amount"><label for="quantity">How many for you?</label><input id="quantity" type="number" inputmode="numeric" min="1" required></div>
+        <input id="slide" type="range" min="1" aria-label="How many for you">
+        <button class="go">Find other shops</button>
+      </form>
+    </section>
+    <section class="step" data-step="who" hidden>
+      <h1 tabindex="-1">Ask other shops to join</h1>
+      <p id="summary"></p>
+      <ul id="tickets"></ul>
+      <p class="fine" id="privacy"></p>
+      <p class="bill"><span>Alone: <s id="alone"></s></span><span>Together: <b id="shared"></b></span></p>
+      <div id="action"></div>
+    </section>
+    <section class="step" data-step="end" hidden>
+      <h1 tabindex="-1" id="end-title"></h1>
+      <div id="end"></div>
+    </section>
+  </div>
+</div>
+<section class="water" aria-hidden="true">
+  <canvas id="pond"></canvas>
+  <div id="fish-zone"></div>
+  <div id="labels"></div>
+  <p class="tally"><span id="count"></span> <span id="of"></span></p>
+</section>
+<p id="live" class="sr" role="status"></p>
+</main>
+<footer class="wrap"><p>This is a demo. The shops, the supplier and the prices are made up.</p><p><a href="test.html">Test it in two minutes</a></p><p><a href="shops.html">Add your shop</a></p></footer>
+</body>
+</html>
